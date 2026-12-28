@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隐私政策 · 寻广寒・月相星历</title>
+<meta name="description" content="寻广寒・月相星历隐私政策：完全离线、不联网、不收集个人信息。">
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --bg2: #ece4d6;
+    --card: #fffdf8;
+    --ink: #1d2235;
+    --ink2: #4d5368;
+    --ink3: #7e8294;
+    --line: rgba(29, 34, 53, 0.12);
+    --accent: #b45309;
+    --accent-soft: rgba(180, 83, 9, 0.09);
+    --gold: #d9a441;
+    --shadow: 0 18px 50px rgba(60, 45, 20, 0.10);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "HarmonyOS Sans SC", system-ui, -apple-system, sans-serif;
+    line-height: 1.8;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(217, 164, 65, 0.18), transparent 36rem),
+      radial-gradient(circle at 92% 18%, rgba(120, 140, 200, 0.14), transparent 32rem),
+      linear-gradient(165deg, var(--bg) 0%, var(--bg2) 100%);
+    min-height: 100vh;
+  }
+  .page { max-width: 880px; margin: 0 auto; padding: 48px 20px 72px; }
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 38px 34px 34px;
+    border-radius: 28px;
+    color: #f8f3e7;
+    background:
+      radial-gradient(circle at 82% 6%, rgba(244, 198, 106, 0.20), transparent 20rem),
+      linear-gradient(150deg, #10162e 0%, #1b2448 55%, #2a2948 100%);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(244, 198, 106, 0.24);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -76px;
+    top: -76px;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 198, 106, 0.22);
+    box-shadow: 0 0 0 30px rgba(244, 198, 106, 0.05), 0 0 0 66px rgba(244, 198, 106, 0.03);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .moon-badge {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: radial-gradient(circle at 36% 36%, #ffe2a0, #e9a72f 62%, #b96a13);
+    display: grid; place-items: center; flex: none;
+    box-shadow: 0 0 24px rgba(244, 198, 106, 0.38);
+    color: #1a1f36; font-size: 24px; font-weight: 900;
+  }
+  .brand-name { font-size: 17px; font-weight: 700; letter-spacing: 0.08em; }
+  .brand-sub { font-size: 11px; letter-spacing: 0.22em; color: rgba(244, 198, 106, 0.86); margin-top: 2px; }
+  .hero h1 { margin: 0 0 8px; font-size: clamp(30px, 6vw, 42px); line-height: 1.25; letter-spacing: 0.03em; }
+  .hero p { margin: 0; color: rgba(248, 243, 231, 0.78); font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; position: relative; z-index: 1; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 13px; border-radius: 999px; font-size: 12.5px;
+    color: #fff7e8; background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(244, 198, 106, 0.28);
+  }
+  .chip i { width: 6px; height: 6px; border-radius: 50%; background: #6fd3c7; display: inline-block; }
+  .meta { margin: 22px 4px 18px; color: var(--ink3); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .toc {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    padding: 18px 20px; margin-bottom: 20px; box-shadow: 0 8px 26px rgba(60, 45, 20, 0.05);
+  }
+  .toc-title { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.16em; margin-bottom: 8px; }
+  .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  .toc li { font-size: 14px; break-inside: avoid; padding: 2px 0; }
+  .toc a { color: var(--ink2); text-decoration: none; }
+  .toc a:hover { color: var(--accent); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    padding: 25px 28px; margin: 14px 0; box-shadow: 0 8px 26px rgba(60, 45, 20, 0.05);
+    scroll-margin-top: 20px;
+  }
+  .card h2 {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 0 10px; font-size: 19px; line-height: 1.45; color: var(--ink);
+  }
+  .num {
+    flex: none; width: 28px; height: 28px; border-radius: 9px;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 13px; font-weight: 800; display: grid; place-items: center;
+  }
+  .card p { margin: 0 0 10px; font-size: 15px; color: var(--ink2); }
+  .card p:last-child { margin-bottom: 0; }
+  .card ol { margin: 4px 0 10px; padding-left: 22px; color: var(--ink2); font-size: 15px; }
+  .card li { margin: 6px 0; }
+  .tag {
+    display: inline-block; padding: 1px 8px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent); font-size: 12.5px; font-weight: 600;
+    margin-right: 4px;
+  }
+  .note {
+    margin-top: 18px; padding: 14px 16px; border-radius: 14px;
+    background: rgba(180, 83, 9, 0.06); border: 1px dashed rgba(180, 83, 9, 0.30);
+    color: #74420f; font-size: 13px;
+  }
+  .contact { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .contact a {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    color: #fff; background: linear-gradient(135deg, #b45309, #d0892a);
+    box-shadow: 0 5px 16px rgba(180, 83, 9, 0.22);
+  }
+  .contact a.secondary { color: var(--ink2); background: transparent; border: 1px solid var(--line); box-shadow: none; }
+  footer { margin-top: 30px; text-align: center; color: var(--ink3); font-size: 12.5px; line-height: 1.9; }
+  footer strong { color: var(--ink2); }
+  @media (max-width: 620px) {
+    .page { padding: 26px 14px 50px; }
+    .hero { padding: 28px 22px 24px; border-radius: 22px; }
+    .toc ol { columns: 1; }
+    .card { padding: 20px 18px; border-radius: 18px; }
+    .card h2 { font-size: 17px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .page { max-width: none; padding: 0; }
+    .hero { color: #111; background: #fff; border: 1px solid #ccc; box-shadow: none; }
+    .hero p, .brand-sub, .chip { color: #333; }
+    .card, .toc { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="brand">
+      <div class="moon-badge">☾</div>
+      <div>
+        <div class="brand-name">寻广寒・月相星历</div>
+        <div class="brand-sub">LUNAR ALMANAC · PRIVACY POLICY</div>
+      </div>
+    </div>
+    <h1>隐私政策</h1>
+    <p>本应用不设账号、不申请网络权限，所有天文计算与偏好数据均留在你的设备本地。</p>
+    <div class="chips">
+      <span class="chip"><i></i>完全离线</span>
+      <span class="chip"><i></i>不联网</span>
+      <span class="chip"><i></i>不收集个人信息</span>
+      <span class="chip"><i></i>无第三方 SDK</span>
+    </div>
+  </header>
+
+  <div class="meta">
+    <span>生效日期：2026 年 12 月 28 日</span>
+    <span>更新日期：2026 年 12 月 29 日</span>
+    <span>适用应用：寻广寒・月相星历（HarmonyOS）</span>
+  </div>
+
+  <nav class="toc" aria-label="目录">
+    <div class="toc-title">目录</div>
+    <ol>
+      <li><a href="#s1">一、总则</a></li>
+      <li><a href="#s2">二、我们收集哪些信息</a></li>
+      <li><a href="#s3">三、权限说明与使用目的</a></li>
+      <li><a href="#s4">四、本地存储</a></li>
+      <li><a href="#s5">五、撤回授权与数据删除</a></li>
+      <li><a href="#s6">六、第三方服务与内容来源</a></li>
+      <li><a href="#s7">七、未成年人保护</a></li>
+      <li><a href="#s8">八、免责声明</a></li>
+      <li><a href="#s9">九、政策更新与联系我们</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section class="card" id="s1">
+      <h2><span class="num">01</span>一、总则</h2>
+      <p>寻广寒・月相星历（以下简称“本应用”）是一款运行在 HarmonyOS 设备上的离线观月与星历工具。我们高度尊重你的隐私，本政策说明本应用如何处理与保护你的信息。本应用不设账号体系，不申请网络权限，不具备也不使用任何上传、云端同步或数据分析能力。</p>
+    </section>
+
+    <section class="card" id="s2">
+      <h2><span class="num">02</span>二、我们收集哪些信息</h2>
+      <p>本应用不收集、不存储、不传输任何可识别你身份的个人信息，包括但不限于姓名、手机号、账号、通讯录、剪贴板、设备标识符等。所有月相、地月距离、天体位置与月出月落计算均在你的设备本地完成，不会离开设备。</p>
+    </section>
+
+    <section class="card" id="s3">
+      <h2><span class="num">03</span>三、权限说明与使用目的</h2>
+      <ol>
+        <li><span class="tag">位置信息</span><code>ohos.permission.APPROXIMATELY_LOCATION</code>、<code>ohos.permission.LOCATION</code>：仅在你点击“使用当前定位”或同意本政策后请求系统授权时使用，用于把观测地点代入星历计算，使月亮方位、高度与月出月落时间符合你所在地。坐标仅保存在本机应用偏好中；拒绝或撤回后可使用默认位置或手动输入坐标。</li>
+        <li><span class="tag">相机</span><code>ohos.permission.CAMERA</code>：仅在你主动点击“开启相机”时请求并使用，用于在实况页把月亮标记叠加到实时取景画面上以辅助对准。画面仅在本地预览，不录制、不拍照、不保存、不上传。</li>
+        <li><span class="tag">振动</span><code>ohos.permission.VIBRATE</code>：用于准星对准月亮时给出一次轻触觉反馈，不涉及任何数据。</li>
+      </ol>
+      <p>以上权限均为可选，你可以在系统“设置 → 应用 → 权限”中随时关闭。</p>
+    </section>
+
+    <section class="card" id="s4">
+      <h2><span class="num">04</span>四、本地存储</h2>
+      <p>本应用仅在本机保存以下偏好数据：外观主题模式、磁偏角与视场角校准值、手动位置坐标、隐私同意状态与隐私弹窗展示状态。上述数据保存在应用沙箱内，不会上传；卸载本应用后即随应用数据一并删除。</p>
+    </section>
+
+    <section class="card" id="s5">
+      <h2><span class="num">05</span>五、撤回授权与数据删除</h2>
+      <p>你可以在“设置 → 撤回授权”中清除同意状态、关闭相机并恢复默认位置；系统层面的定位或相机权限也可随时在系统“设置 → 应用 → 权限”中关闭。撤回后本应用进入基础离线模式，月相、地月距离、预报与天体位置等核心功能仍可正常使用。如需删除全部本地数据，卸载本应用即可。</p>
+    </section>
+
+    <section class="card" id="s6">
+      <h2><span class="num">06</span>六、第三方服务与内容来源</h2>
+      <p>本应用不集成任何第三方 SDK、广告、统计或推送服务，不向任何第三方提供数据。应用内使用的月面影像与启动页视频来自美国国家航空航天局科学可视化工作室（NASA Scientific Visualization Studio，SVS）公开发布的资料（SVS 5416 / a004310），详见应用内“关于与数据来源”。本应用与 NASA 无隶属或合作关系，不暗示 NASA 对本应用的认可或背书。</p>
+    </section>
+
+    <section class="card" id="s7">
+      <h2><span class="num">07</span>七、未成年人保护</h2>
+      <p>本应用不收集任何个人信息，也没有社交、付费或内容发布功能，适合各年龄段用户使用。若你是未成年人，请在监护人指导下阅读本政策。</p>
+    </section>
+
+    <section class="card" id="s8">
+      <h2><span class="num">08</span>八、免责声明</h2>
+      <p>本应用基于公开天文模型进行近似计算，月相、地月距离、方位高度与月出月落时间仅供日常观测参考，可能存在分钟级或角分级误差，不应用于航海、测绘、授时、航空等专业场景。</p>
+    </section>
+
+    <section class="card" id="s9">
+      <h2><span class="num">09</span>九、政策更新与联系我们</h2>
+      <p>本政策可能因功能调整而更新，更新后将在应用内本页面公布并更新生效日期。如对本政策有任何疑问，可通过应用市场详情页公示的开发者联系方式，或在本政策公开页面的 Issue 页面留言与我们联系。</p>
+      <div class="contact">
+        <a href="https://github.com/fangpianera/xunguanghan-privacy/issues" target="_blank" rel="noopener">前往 Issue 页面留言</a>
+        <a class="secondary" href="https://github.com/fangpianera/xunguanghan-privacy" target="_blank" rel="noopener">查看本页面仓库</a>
+      </div>
+      <div class="note">说明：本应用不申请 <code>ohos.permission.INTERNET</code> 网络权限，从系统层面保证不存在联网上传数据的可能。本页面仅用于公开隐私政策文本，应用本身不会访问本页面。</div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>寻广寒・月相星历</strong> · 月相星历 v1.1.0<br>
+    月面影像与启动视频来源：NASA Scientific Visualization Studio（SVS 5416 / a004310）
+  </footer>
+</div>
+</body>
+</html>
