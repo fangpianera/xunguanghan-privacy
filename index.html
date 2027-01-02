@@ -162,7 +162,7 @@
 
   <div class="meta">
     <span>生效日期：2026 年 12 月 28 日</span>
-    <span>更新日期：2026 年 12 月 29 日</span>
+    <span>更新日期：2027 年 1 月 2 日</span>
     <span>适用应用：寻广寒・月相星历（HarmonyOS）</span>
   </div>
 
@@ -196,7 +196,8 @@
       <h2><span class="num">03</span>三、权限说明与使用目的</h2>
       <ol>
         <li><span class="tag">位置信息</span><code>ohos.permission.APPROXIMATELY_LOCATION</code>、<code>ohos.permission.LOCATION</code>：仅在你点击“使用当前定位”或同意本政策后请求系统授权时使用，用于把观测地点代入星历计算，使月亮方位、高度与月出月落时间符合你所在地。坐标仅保存在本机应用偏好中；拒绝或撤回后可使用默认位置或手动输入坐标。</li>
-        <li><span class="tag">相机</span><code>ohos.permission.CAMERA</code>：仅在你主动点击“开启相机”时请求并使用，用于在实况页把月亮标记叠加到实时取景画面上以辅助对准。画面仅在本地预览，不录制、不拍照、不保存、不上传。</li>
+        <li><span class="tag">相机</span><code>ohos.permission.CAMERA</code>：仅在你主动点击“开启相机”时请求并使用，用于在实况页打开你选择的后置镜头，把月亮标记叠加到实时取景画面上以辅助对准；镜头切换仅在本机相机硬件之间进行。画面仅在本地预览，不录制、不拍照、不保存、不上传。</li>
+        <li><span class="tag">方向与陀螺仪传感器</span><code>ohos.permission.GYROSCOPE</code>：仅在你停留在实况页时用于计算设备姿态并实时叠加天体方位；数据仅在本地实时计算，不保存、不上传，退出实况页或应用退到后台后立即停止使用。</li>
         <li><span class="tag">振动</span><code>ohos.permission.VIBRATE</code>：用于准星对准月亮时给出一次轻触觉反馈，不涉及任何数据。</li>
       </ol>
       <p>以上权限均为可选，你可以在系统“设置 → 应用 → 权限”中随时关闭。</p>
@@ -204,7 +205,7 @@
 
     <section class="card" id="s4">
       <h2><span class="num">04</span>四、本地存储</h2>
-      <p>本应用仅在本机保存以下偏好数据：外观主题模式、磁偏角与视场角校准值、手动位置坐标、隐私同意状态与隐私弹窗展示状态。上述数据保存在应用沙箱内，不会上传；卸载本应用后即随应用数据一并删除。</p>
+      <p>本应用仅在本机保存以下偏好数据：外观主题模式、磁偏角手动微调量、所选手机后置镜头及各镜头视场角覆盖值、对准后小月亮不透明度、手动位置坐标、AR 校准四元数与校准时间、隐私同意状态与隐私弹窗展示状态。上述数据保存在应用沙箱内，不会上传；卸载本应用后即随应用数据一并删除。</p>
     </section>
 
     <section class="card" id="s5">
@@ -214,7 +215,7 @@
 
     <section class="card" id="s6">
       <h2><span class="num">06</span>六、第三方服务与内容来源</h2>
-      <p>本应用不集成任何第三方 SDK、广告、统计或推送服务，不向任何第三方提供数据。应用内使用的月面影像与启动页视频来自美国国家航空航天局科学可视化工作室（NASA Scientific Visualization Studio，SVS）公开发布的资料（SVS 5416 / a004310），详见应用内“关于与数据来源”。本应用与 NASA 无隶属或合作关系，不暗示 NASA 对本应用的认可或背书。</p>
+      <p>本应用不集成任何第三方 SDK、广告、统计或推送服务，不向任何第三方提供数据。应用内使用的月面影像与启动页视频来自美国国家航空航天局科学可视化工作室（NASA Scientific Visualization Studio，SVS）公开发布的资料（SVS 5416 / a004310）；地磁偏角使用公开的 IAGA V-MOD / NOAA IGRF-14 系数在本地离线计算，详见“关于与数据来源”。本应用与 NASA、NOAA 无隶属或合作关系，不暗示相关机构对本应用的认可或背书。</p>
     </section>
 
     <section class="card" id="s7">
@@ -239,7 +240,7 @@
   </main>
 
   <footer>
-    <strong>寻广寒・月相星历</strong> · 月相星历 v1.1.0<br>
+    <strong>寻广寒・月相星历</strong> · 月相星历 v1.2.3<br>
     月面影像与启动视频来源：NASA Scientific Visualization Studio（SVS 5416 / a004310）
   </footer>
 </div>
